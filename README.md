@@ -1,27 +1,27 @@
-# Context-Aware Hematological Intelligence III: Biological Signal and Dataset Integrity Bound the Discrimination of Thalassaemia from Routine Blood Counts
+# Context-Aware Hematological Intelligence III: Biological Signal and Dataset Integrity Bound the Discrimination of Thalassemia from Routine Blood Counts
 
 Analysis code for Paper III of the *Context-Aware Hematological Intelligence* (CAHI) series.
 
 **Notebook:** `thalanalysisfinal.ipynb`
 
 ## Overview
-This notebook compares conventional red-cell discriminant indices with machine-learning models for detecting thalassaemia from complete blood count (CBC) parameters. It uses five independently curated public datasets and audits how dataset integrity limits the performance that can be achieved.
+This notebook compares conventional red-cell discriminant indices with machine-learning models for detecting thalassemia from complete blood count (CBC) parameters. It uses five independently curated public datasets and audits how dataset integrity limits the performance that can be achieved.
 
 ## Datasets
 Download each dataset from its source and place the CSV files in the working directory (`/content/` by default).
 
 | File | Dataset | n | Source |
 |---|---|---|---|
-| `alphanorm.csv` | α-thalassaemia carriers vs non-carriers, Colombo, Sri Lanka | 203 | [Kaggle](https://www.kaggle.com/datasets/letslive/alpha-thalassemia-dataset) (CC BY-NC 4.0) |
-| `twoalphas.csv` | Silent carriers vs α-thalassaemia trait, Colombo, Sri Lanka | 147 | Same Kaggle record |
-| `westbengal.csv` | HPLC-based population haemoglobinopathy screening, West Bengal, India | 13,031 | [Kaggle](https://www.kaggle.com/datasets/abhraghoshcmc/hplc-based-thalassemia-screening-data) (CC BY-SA 4.0) |
-| `Thalassemia_Bangladesh_dataset.csv` | Thalassaemia severity (minor / intermedia / major), Bangladesh | 617 | [Mendeley Data](https://data.mendeley.com/datasets/5hjc4vsbmj/1), doi:10.17632/5hjc4vsbmj.1 (CC BY 4.0) |
-| `IDA_BTT.csv` | Iron deficiency anaemia vs β-thalassaemia trait | 250 | [GitHub](https://github.com/mahnoor-dotcom/analyzing-thalassemia-with-ML/blob/main/IDA_BTT.csv) (original source and licence not stated) |
+| `alphanorm.csv` | α-thalassemia carriers vs non-carriers, Colombo, Sri Lanka | 203 | [Kaggle](https://www.kaggle.com/datasets/letslive/alpha-thalassemia-dataset) (CC BY-NC 4.0) |
+| `twoalphas.csv` | Silent carriers vs α-thalassemia trait, Colombo, Sri Lanka | 147 | Same Kaggle record |
+| `westbengal.csv` | HPLC-based population hemoglobinopathy screening, West Bengal, India | 13,031 | [Kaggle](https://www.kaggle.com/datasets/abhraghoshcmc/hplc-based-thalassemia-screening-data) (CC BY-SA 4.0) |
+| `Thalassemia_Bangladesh_dataset.csv` | Thalassemia severity (minor / intermedia / major), Bangladesh | 617 | [Mendeley Data](https://data.mendeley.com/datasets/5hjc4vsbmj/1), doi:10.17632/5hjc4vsbmj.1 (CC BY 4.0) |
+| `IDA_BTT.csv` | Iron deficiency anemia vs β-thalassemia trait | 250 | [GitHub](https://github.com/mahnoor-dotcom/analyzing-thalassemia-with-ML/blob/main/IDA_BTT.csv) (original source and license not stated) |
 
-The datasets are not redistributed here. Please follow each source's licence.
+The datasets are not redistributed here. Please follow each source's license.
 
 ## Workflow
-1. **Loading and harmonisation:** load all five datasets, standardise column names and class labels, convert ages to years and split participants into paediatric and adult groups.
+1. **Loading and harmonization:** load all five datasets, standardize column names and class labels, convert ages to years and split participants into paediatric and adult groups.
 2. **Descriptive statistics:** compute means with 95% CIs and compare groups (by sex and phenotype) with Welch's t-tests and Benjamini–Hochberg correction.
 3. **Correlation structure:** compute Pearson correlations of CBC and electrophoresis parameters within each phenotype.
 4. **Classical discriminant indices:** evaluate nine indices (e.g., Mentzer, England & Fraser, Shine & Lal, Srivastava, Green & King, RDWI) at published cut-offs, reporting AUC, sensitivity, specificity and macro-F1.
