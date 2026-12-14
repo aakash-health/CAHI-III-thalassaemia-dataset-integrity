@@ -39,11 +39,5 @@ Python ≥ 3.9 with:
 2. Place the five CSV files in `/content/`, or edit the paths in the first cell.
 3. Run all cells in order.
 
-## Citation
-If you use this code, please cite:
-Adhya A, Banerjee N, Chatterjee P. Context-Aware Hematological Intelligence: III. Biological Signal and Dataset Integrity Bound the Discrimination of Thalassaemia from Routine Blood Counts. *ACS Digital Medical Engineering* (submitted).
-
-Please also cite the original datasets listed above.
-
 ## Contact
 Prathit Chatterjee (corresponding author): prathit.chatterjee@ihub-data.iiit.ac.in
